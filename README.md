@@ -13,3 +13,6 @@ working of the NUMBER GUESSING GAME:
 2. When game starts user will current attempts number and then user will get prompted to guess the correct number.
 3. if user guesses number greater than the correct number then user will get a hint to think small and vice versa.
 4. Once the game finishes, user will get to see the correct number later.
+
+# Next changes
+Might be using DOM for printing messages instead of console.
