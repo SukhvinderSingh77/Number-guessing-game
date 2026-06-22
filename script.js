@@ -1,25 +1,31 @@
 const randomNum = Math.floor((Math.random() * 100) + 1); // Random Number between 1 to 100.
-alert(randomNum);
-console.log('Random Number: ' + randomNum);
-let attempts = 7;
+// creating two variables totalAttempts to store number of chances user has, and current attempt to store number of attempts user has used.
+let totalAttempts = 7;
+let currentAttempt = 1;
 let usersGuessNum;
-while (attempts > 0){
-    alert('attempts: ' + attempts); // printing number of current attempt
-    usersGuessNum = Number(prompt('Think of a number')); // Converting to number
+alert('Welcome to NUMBER GUESSING GAME');
+alert('In this game, a random number between 1 to 100 will be selected and you will get a chance to guess that number.');
+alert('Think carefully because you have limited number of lives!');
+alert('Total attempts: ' + totalAttempts);
+while (totalAttempts > 0){
+     // printing number of current attempt
+    alert('Attempt: ' + currentAttempt);
+    usersGuessNum = Number(prompt('Think a number between 1 to 100')); // Converting to number
+    console.log('Attempt: ' + currentAttempt + ' Users Number: ' + usersGuessNum);
     if (usersGuessNum === randomNum) {
         break; // stop  if user guesses the correct number.
-    } else if (usersGuessNum > randomNum) {
-        alert('Think Small...');
-        // usersGuessNum = Number(prompt('Think of a number between 1 to 100...'));
-    } else {
-        alert('Think Big...');
-        // usersGuessNum = Number(prompt('Think of a number between 1 to 100...'));
+    } else if (!(totalAttempts === 1) && usersGuessNum > randomNum) {
+        alert('Hint: Think Small...');
+    } else if (!(totalAttempts === 1) && usersGuessNum < randomNum) {
+        alert('Hint: Think Big...');
     }
-    attempts--;
+    currentAttempt++;
+    totalAttempts--;
 }
-console.log('attemtps: ' + attempts);
-if (attempts > 0) {
+if (totalAttempts > 0) {
     alert('You WIN');
+    console.log('Finished in: ' + currentAttempt + ' Attempts');
 } else {
     alert('GAME OVER');
 }
+alert('The Number was: ' + randomNum);
